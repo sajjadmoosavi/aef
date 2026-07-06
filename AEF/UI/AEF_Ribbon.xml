@@ -1,0 +1,68 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="Ribbon_OnLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="tabMain" label="خانه">
+        <group id="grpMain" label="عمومی">
+          <button id="btnDashboard" label="داشبورد" imageMso="FormView" size="large"
+                  onAction="Ribbon_OpenDashboard" screentip="داشبورد سیستم" supertip="باز کردن داشبورد اصلی سامانه"/>
+        </group>
+        <group id="grpSubscriber" label="مشترکین">
+          <button id="btnSubscriberList" label="لیست مشترکین" imageMso="ViewDetails" size="large"
+                  onAction="Ribbon_OpenSubscriberList" screentip="لیست مشترکین" supertip="مشاهده و جستجوی لیست مشترکین"
+                  getEnabled="Ribbon_GetEnabledManager"/>
+          <button id="btnSubscriberImport" label="ورود مشترکین" imageMso="ImportExcel" size="large"
+                  onAction="Ribbon_OpenSubscriberImport" screentip="ورود مشترکین از اکسل" supertip="واردات انبوه مشترکین از فایل اکسل"
+                  getEnabled="Ribbon_GetEnabledManager"/>
+        </group>
+      </tab>
+
+      <tab id="tabAdmin" label="مدیریت" getVisible="Ribbon_GetEnabledManager">
+        <group id="grpUsers" label="کاربران">
+          <button id="btnUserManager" label="مدیریت کاربران" imageMso="Accounts" size="large"
+                  onAction="Ribbon_OpenUsers" screentip="مدیریت کاربران" supertip="افزودن، ویرایش و غیرفعال‌سازی کاربران"
+                  getEnabled="Ribbon_GetEnabledManager"/>
+          <button id="btnOnlineUsers" label="کاربران آنلاین" imageMso="PeopleOnline" size="large"
+                  onAction="Ribbon_OpenOnlineUsers" screentip="کاربران آنلاین" supertip="مشاهده لیست کاربران متصل به سیستم"
+                  getEnabled="Ribbon_GetEnabledManager"/>
+        </group>
+        <group id="grpLogs" label="گزارش‌ها">
+          <button id="btnActivityLog" label="لاگ فعالیت" imageMso="JournalTimeline" size="large"
+                  onAction="Ribbon_OpenActivityLog" screentip="لاگ فعالیت‌ها" supertip="مشاهده تاریخچه فعالیت کاربران"
+                  getEnabled="Ribbon_GetEnabledManager"/>
+          <button id="btnErrorLog" label="لاگ خطاها" imageMso="ErrorChecking" size="large"
+                  onAction="Ribbon_OpenErrorLog" screentip="لاگ خطاهای فنی" supertip="مشاهده خطاهای ثبت‌شده در سیستم"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+        </group>
+      </tab>
+
+      <tab id="tabSystem" label="سیستم" getVisible="Ribbon_GetEnabledAdmin">
+        <group id="grpBackup" label="پشتیبان‌گیری">
+          <button id="btnBackupNow" label="بکاپ فوری" imageMso="BackupDatabase" size="large"
+                  onAction="Ribbon_BackupNow" screentip="بکاپ فوری" supertip="انجام پشتیبان‌گیری فوری از هر دو بک‌اند"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+          <button id="btnRestore" label="بازیابی بکاپ" imageMso="RestoreDatabase" size="large"
+                  onAction="Ribbon_OpenRestore" screentip="بازیابی بکاپ" supertip="بازیابی از فایل پشتیبان موجود"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+        </group>
+        <group id="grpSettings" label="تنظیمات">
+          <button id="btnFieldMapping" label="نگاشت فیلدها" imageMso="DataRelationships" size="large"
+                  onAction="Ribbon_OpenFieldMapping" screentip="نگاشت فیلدهای Import" supertip="مدیریت نگاشت ستون‌های اکسل به فیلدهای بانک"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+          <button id="btnPluginManager" label="افزونه‌ها" imageMso="AddIns" size="large"
+                  onAction="Ribbon_OpenPluginManager" screentip="مدیریت افزونه‌ها" supertip="فعال/غیرفعال‌سازی پلاگین‌های سامانه"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+          <button id="btnCheckUpdate" label="بررسی بروزرسانی" imageMso="RefreshAll" size="large"
+                  onAction="Ribbon_CheckUpdate" screentip="بررسی بروزرسانی" supertip="بررسی وجود نسخه جدید فرانت‌اند روی سرور"
+                  getEnabled="Ribbon_GetEnabledAdmin"/>
+        </group>
+      </tab>
+
+      <tab id="tabAccount" label="حساب کاربری">
+        <group id="grpAccount" label="حساب">
+          <button id="btnLogout" label="خروج از سیستم" imageMso="FileClose" size="large"
+                  onAction="Ribbon_Logout" screentip="خروج" supertip="خروج از سامانه و بازگشت به صفحه ورود"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
